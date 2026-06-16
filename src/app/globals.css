@@ -1,19 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:wght@400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
 
 :root {
-  --bg-primary: #0c0a09;
-  --bg-secondary: #1c1917;
-  --bg-card: #1a1714;
+  --bg-primary: #000000;
+  --bg-secondary: #0d0d0d;
+  --bg-card: #0a0a0a;
   --text-primary: #f5f0e8;
-  --text-secondary: #a8a29e;
-  --text-muted: #78716c;
+  --text-secondary: #a89f91;
+  --text-muted: #6b6358;
   --accent: #d4a040;
+  --accent-bright: #f0c860;
   --accent-dim: #a07830;
+  --accent-deep: #5c4318;
   --accent-glow: rgba(212, 160, 64, 0.15);
-  --border: rgba(212, 160, 64, 0.12);
-  --border-light: rgba(245, 240, 232, 0.06);
+  --accent-glow-strong: rgba(212, 160, 64, 0.25);
+  --border: rgba(212, 160, 64, 0.15);
+  --border-light: rgba(212, 160, 64, 0.06);
   --radius: 12px;
   --radius-lg: 20px;
+  --film-hole: rgba(212, 160, 64, 0.12);
 }
 
 * {
@@ -35,6 +39,34 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 20,12 31,12 22,19 25,30 16,23 7,30 10,19 1,12 12,12' fill='%23e60000' stroke='%23cc0000' stroke-width='1'/%3E%3C/svg%3E") 16 6, auto;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(212,160,64,0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(212,160,64,0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* large dark gold camera in background left */
+body::after {
+  content: '';
+  position: fixed;
+  left: -80px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 400px;
+  height: 400px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.06;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23d4a040' stroke-width='2'%3E%3Crect x='100' y='140' width='200' height='130' rx='8'/%3E%3Crect x='100' y='120' width='200' height='40' rx='6'/%3E%3Ccircle cx='200' cy='205' r='48' stroke-width='3'/%3E%3Ccircle cx='200' cy='205' r='30' stroke-width='1.5'/%3E%3Ccircle cx='200' cy='205' r='14'/%3E%3Crect x='248' y='108' width='44' height='32' rx='4'/%3E%3Ccircle cx='155' cy='130' r='12' stroke-width='2'/%3E%3Ccircle cx='155' cy='130' r='5'/%3E%3Cline x1='290' y1='124' x2='310' y2='104' stroke-width='2'/%3E%3Ccircle cx='310' cy='104' r='6'/%3E%3Cpath d='M120 170 L140 165 L140 245 L120 240' stroke-width='1'/%3E%3Cpath d='M145 168 L160 163 L160 247 L145 242' stroke-width='1'/%3E%3Cpath d='M165 166 L180 161 L180 249 L165 244' stroke-width='1'/%3E%3Crect x='118' y='310' width='8' height='80' rx='2'/%3E%3Crect x='182' y='310' width='8' height='80' rx='2'/%3E%3Crect x='228' y='310' width='8' height='80' rx='2'/%3E%3C/g%3E%3C/svg%3E") no-repeat center;
+  background-size: contain;
 }
 
 ::selection {
@@ -60,8 +92,84 @@ h1, h2, h3 {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
 }
 
+h1 em, h2 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
+}
+
+/* Filmstrip card styles */
+.filmstrip-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.3s ease, border-color 0.3s, box-shadow 0.3s;
+  overflow: visible;
+}
+
+.filmstrip-card::before,
+.filmstrip-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  display: flex;
+  justify-content: space-around;
+  background-repeat: repeat-x;
+  background-size: 16px 12px;
+  pointer-events: none;
+}
+
+.filmstrip-card::before {
+  top: -6px;
+  background-image: radial-gradient(circle, var(--film-hole) 3.5px, transparent 3.5px);
+}
+
+.filmstrip-card::after {
+  bottom: -6px;
+  background-image: radial-gradient(circle, var(--film-hole) 3.5px, transparent 3.5px);
+}
+
+.filmstrip-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.5),
+    0 0 0 1px rgba(212, 160, 64, 0.08),
+    inset 0 0 30px rgba(212, 160, 64, 0.02);
+}
+
+.filmstrip-card-inner {
+  padding: 20px 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Watch the film reel animation on load */
+@keyframes reelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes filmFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.92; }
 }
